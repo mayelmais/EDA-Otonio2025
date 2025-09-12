@@ -21,7 +21,7 @@ public class ArregloLineal {
     
     public int cuentaIndeticos(String numeros) {
         PacienteLab p1=new PacienteLab(numeros);
-        int cont=1;
+        int cont=0;
         for(int i=0; i<arreglo.size(); i++) {
             if(p1.equals(arreglo.get(i)))
                 cont++;
@@ -38,3 +38,4 @@ public class ArregloLineal {
     }
     
 }
+
