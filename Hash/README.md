@@ -26,7 +26,7 @@ Captura de pantalla 2025-09-12 170139.png](https://github.com/mayelmais/EDA-Oton
 
 HashTable:
 
-
+https://github.com/mayelmais/EDA-Otonio2025/blob/778da73a8ba9b2dbb3d01952c748bef69ec10469/Captura%20de%20pantalla%202025-09-12%20170150.png
 
 
 
