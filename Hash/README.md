@@ -21,13 +21,7 @@ Clase que prueba la implementacion de una HashTable para hacer inserciones y bus
 Comparacion:
 ArrayList
 
-
-
-
-
-
-
-
+https://github.com/mayelmais/EDA-Otonio2025/blob/3c96373b86960121663c5b26988c93915ac9b6d7/Captura%20de%20pantalla%202025-09-12%20170139.png
 
 HashTable:
 
