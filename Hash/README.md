@@ -22,7 +22,7 @@ Comparacion:
 ArrayList
 
 https://github.com/mayelmais/EDA-Otonio2025/blob/3c96373b86960121663c5b26988c93915ac9b6d7/Captura%20de%20pantalla%202025-09-12%20170139.png
-
+Captura de pantalla 2025-09-12 170139.png
 HashTable:
 
 
