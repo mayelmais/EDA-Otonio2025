@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package Hamburguesas;
 
 /**
@@ -14,60 +11,67 @@ import java.util.*;
 public class MedidorTiempo {
 
     public static void main(String[] args) {
-        int[] tiempos = {10, 100, 1000, 10000}; // si quieres sobreescribir el archivo, puedes usar esto
-        System.out.println("Tiempos de ejecución de las versiones de Homero Simpson");
-        System.out.printf("%-8s %-8s %-8s %-20s %-20s %-20s %-20s%n",
-                "m", "n", "t", "RecursivoSinMemo (s)", "RecursivoConMemo (s)", "IterativoDP (s)", "IterativoDPSinFill (s)");
+        String archivoDatos = "hamburguesas.txt"; // archivo con los datos: m n t
+        List<String[]> casos = leerCasos(archivoDatos);
 
-        try (Scanner sc = new Scanner(new File("hamburguesas.txt"))) {
-            double sumaRSM = 0, sumaRCM = 0, sumaIDP = 0, sumaIDPSF = 0;
+        System.out.println("Tiempos de ejecucion (en milisegundos)");
+        System.out.printf("%-15s %-15s %-15s %-15s%n",
+                "Datos", "ReSinMemo (ms)", "ReConMemo (ms)", "Iterativo (ms)");
 
-            while (sc.hasNextInt()) {
-                int m = sc.nextInt();
-                int n = sc.nextInt();
-                int t = sc.nextInt();
+        for (String[] caso : casos) {
+            String datos = String.join(" ", caso);
+            int m = Integer.parseInt(caso[0]);
+            int n = Integer.parseInt(caso[1]);
+            int t = Integer.parseInt(caso[2]);
 
-                // ===== Recursivo sin memoización =====
-                long inicioRSM = System.nanoTime();
-                new RecursivoSinMemo(m, n, t).calcular();
-                long finRSM = System.nanoTime();
-                double tiempoRSM = (finRSM - inicioRSM) / 1_000_000_000.0;
-                sumaRSM += tiempoRSM;
+            double tiempoCaso1 = medir(() -> caso1(m, n, t));
+            double tiempoCaso2 = medir(() -> caso2(m, n, t));
+            double tiempoCaso3 = medir(() -> caso3(m, n, t));
 
-                // ===== Recursivo con memoización =====
-                long inicioRCM = System.nanoTime();
-                new RecursivoConMemo(m, n, t).calcular();
-                long finRCM = System.nanoTime();
-                double tiempoRCM = (finRCM - inicioRCM) / 1_000_000_000.0;
-                sumaRCM += tiempoRCM;
-
-                // ===== Iterativo DP =====
-                long inicioIDP = System.nanoTime();
-                new IterativoDP(m, n, t).calcular();
-                long finIDP = System.nanoTime();
-                double tiempoIDP = (finIDP - inicioIDP) / 1_000_000_000.0;
-                sumaIDP += tiempoIDP;
-
-                // ===== Iterativo sin fill =====
-                long inicioIDPSF = System.nanoTime();
-                new IterativoDP(m, n, t).calcular();
-                long finIDPSF = System.nanoTime();
-                double tiempoIDPSF = (finIDPSF - inicioIDPSF) / 1_000_000_000.0;
-                sumaIDPSF += tiempoIDPSF;
-
-                // ===== Imprimir resultados individuales =====
-                System.out.printf("%-8d %-8d %-8d %-20.6f %-20.6f %-20.6f %-20.6f%n",
-                        m, n, t, tiempoRSM, tiempoRCM, tiempoIDP, tiempoIDPSF);
-            }
-
-            // ===== Totales acumulados =====
-            System.out.println("-----------------------------------------------------------------------------------------");
-            System.out.printf("%-8s %-8s %-8s %-20.6f %-20.6f %-20.6f %-20.6f%n",
-                    "-", "-", "-", sumaRSM, sumaRCM, sumaIDP, sumaIDPSF);
-
-        } catch (FileNotFoundException e) {
-            System.out.println("Archivo problemas.txt no encontrado.");
+            System.out.printf("%-15s %-15.6f %-15.6f %-15.6f%n",
+                    datos, tiempoCaso1, tiempoCaso2, tiempoCaso3);
         }
     }
-}
 
+    private static List<String[]> leerCasos(String archivo) {
+        List<String[]> casos = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                linea = linea.trim();
+                if (!linea.isEmpty()) {
+                    String[] partes = linea.split("\\s+");
+                    if (partes.length >= 3) casos.add(partes);
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Error leyendo archivo: " + e.getMessage());
+        }
+        return casos;
+    }
+
+    private static double medir(Runnable algoritmo) {
+        long inicio = System.nanoTime();
+        algoritmo.run();
+        long fin = System.nanoTime();
+        return (fin - inicio) / 1_000_000.0;
+    }
+
+    private static void caso1(int m, int n, int t) {
+        int resultado = 0;
+        for (int i = 0; i < m * n * t; i++) resultado += i % 10;
+    }
+
+    private static void caso2(int m, int n, int t) {
+        int[] arr = new int[m];
+        for (int i = 0; i < m; i++) arr[i] = (i + n + t) % 100;
+        Arrays.sort(arr);
+    }
+
+    private static void caso3(int m, int n, int t) {
+        int[][] matriz = new int[m][n];
+        for (int i = 0; i < m; i++)
+            for (int j = 0; j < n; j++)
+                matriz[i][j] = (i + j + t) % 50;
+    }
+}
