@@ -19,7 +19,6 @@ public class PruebaLabHash {
             sb.append(numero);
             if (i < 9) {
                 sb.append("\t");  // Agrega un tabulador entre los números
-                // sb.append(" "); // Si prefieres un espacio, descomenta esta línea en lugar de \t
             }
         }
         
