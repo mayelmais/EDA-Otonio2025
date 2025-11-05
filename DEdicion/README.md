@@ -4,7 +4,7 @@ Ismael Cabrera Arroyo
 
 En esta práctica implementamos tres versiones de un programa que calcula la distancia de edición entre dos textos. Este problema permite medir la similitud entre documentos, tomando en cuenta los costos de insertar, eliminar o reemplazar caracteres. La finalidad es comparar el desempeño entre las tres aproximaciones y analizar su eficiencia en distintos tamaños de entrada.
 
-El sistema recibe como entrada dos archivos de texto plano en formato UTF-8 y devuelve la longitud de ambos textos, la distancia de edición obtenida por cada método y el tiempo de ejecución correspondiente. Si alguna versión tarda más de 10 segundos en calcular el resultado, se muestra el mensaje “tiempo límite para resolver el problema excedido”.
+El programa recibe como entrada dos archivos de texto y devuelve la longitud de ambos, la distancia de edición obtenida por cada método y el tiempo de ejecución correspondiente. Si alguna versión tarda más de 10 segundos en calcular el resultado, se muestra el mensaje “tiempo límite para resolver el problema excedido”.
 
 Versiones Hechas
 
